@@ -1,27 +1,96 @@
 name: Notification du calendrier
 
+# GitHub lance souvent les tâches planifiées en retard (parfois pas du tout à l'heure pile).
+# On démarre donc en avance, on attend l'heure exacte, et deux déclenchements de secours
+# prennent le relais si besoin. La notification n'est envoyée qu'une fois par jour.
 on:
   schedule:
     # Heures en UTC : en décembre, Paris = UTC+1
-    - cron: '0 9 1-24 12 *'   # 10h à Paris, du 1er au 24 décembre
-    - cron: '0 19 25 12 *'    # 20h à Paris, le 25 décembre
+    - cron: '7 8 1-24 12 *'    # 9h07 à Paris : attend 10h00 puis envoie
+    - cron: '37 8 1-24 12 *'   # 9h37 : secours
+    - cron: '11 9 1-24 12 *'   # 10h11 : dernier secours, envoie tout de suite
+    - cron: '7 18 25 12 *'     # le 25 : 19h07, attend 20h00 puis envoie
+    - cron: '37 18 25 12 *'    # le 25 : 19h37, secours
+    - cron: '11 19 25 12 *'    # le 25 : 20h11, dernier secours
   workflow_dispatch:
     inputs:
       message:
-        description: 'Texte de la notification (vide = « Ouvre ta case !! 🎁 »)'
+        description: 'Texte de la notification (vide = « Ouvre ta case !! 🎁 », compte comme la notification du jour)'
         required: false
         default: ''
+
+concurrency:
+  group: notification
+  cancel-in-progress: false
 
 jobs:
   envoyer:
     runs-on: ubuntu-latest
+    timeout-minutes: 90
     steps:
+      - name: Date et heure d'ouverture (Paris)
+        id: jour
+        run: |
+          d=$(TZ=Europe/Paris date +%F)
+          j=$(TZ=Europe/Paris date +%-d)
+          h=10; [ "$j" = "25" ] && h=20
+          echo "date=$d" >> "$GITHUB_OUTPUT"
+          echo "heure=$h" >> "$GITHUB_OUTPUT"
+          echo "Aujourd'hui à Paris : $d, ouverture à ${h}h"
+
+      - name: Déjà envoyée aujourd'hui ?
+        id: deja
+        uses: actions/cache/restore@v4
+        with:
+          path: .envoye
+          key: envoye-${{ steps.jour.outputs.date }}
+          lookup-only: true
+
+      - name: Décision
+        id: go
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "envoyer=true" >> "$GITHUB_OUTPUT"; echo "Envoi manuel."
+          elif [ "${{ steps.deja.outputs.cache-hit }}" = "true" ]; then
+            echo "envoyer=false" >> "$GITHUB_OUTPUT"; echo "Déjà envoyée aujourd'hui : rien à faire."
+          else
+            echo "envoyer=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Attendre l'heure exacte
+        if: steps.go.outputs.envoyer == 'true' && github.event_name == 'schedule'
+        run: |
+          cible=$(TZ=Europe/Paris date -d "${{ steps.jour.outputs.date }} ${{ steps.jour.outputs.heure }}:00:00" +%s)
+          maintenant=$(date +%s)
+          if [ "$cible" -gt "$maintenant" ]; then
+            echo "Attente de $(( (cible - maintenant) / 60 )) min jusqu'à ${{ steps.jour.outputs.heure }}h00 (Paris)…"
+            sleep $(( cible - maintenant ))
+          else
+            echo "Déjà ${{ steps.jour.outputs.heure }}h passées : envoi immédiat."
+          fi
+
       - uses: actions/checkout@v5
+        if: steps.go.outputs.envoyer == 'true'
+
       - name: Installer web-push
+        if: steps.go.outputs.envoyer == 'true'
         run: npm install --no-save --no-audit --no-fund web-push@3
+
       - name: Envoyer la notification
+        if: steps.go.outputs.envoyer == 'true'
         run: node outils/envoyer-notification.mjs
         env:
           VAPID_PRIVATE_KEY: ${{ secrets.VAPID_PRIVATE_KEY }}
           ABONNEMENTS: ${{ secrets.ABONNEMENTS }}
           MESSAGE: ${{ inputs.message }}
+
+      - name: Noter l'envoi du jour
+        if: steps.go.outputs.envoyer == 'true' && inputs.message == ''
+        run: echo "${{ steps.jour.outputs.date }}" > .envoye
+
+      - name: Mémoriser l'envoi du jour
+        if: steps.go.outputs.envoyer == 'true' && inputs.message == ''
+        uses: actions/cache/save@v4
+        with:
+          path: .envoye
+          key: envoye-${{ steps.jour.outputs.date }}
