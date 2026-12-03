@@ -18,6 +18,10 @@ on:
         description: 'Texte de la notification (vide = « Ouvre ta case !! 🎁 », compte comme la notification du jour)'
         required: false
         default: ''
+      mode:
+        description: 'auto = attend l''heure d''ouverture et n''envoie pas deux fois le même jour'
+        required: false
+        default: ''
 
 concurrency:
   group: notification
@@ -49,7 +53,7 @@ jobs:
       - name: Décision
         id: go
         run: |
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.mode }}" != "auto" ]; then
             echo "envoyer=true" >> "$GITHUB_OUTPUT"; echo "Envoi manuel."
           elif [ "${{ steps.deja.outputs.cache-hit }}" = "true" ]; then
             echo "envoyer=false" >> "$GITHUB_OUTPUT"; echo "Déjà envoyée aujourd'hui : rien à faire."
@@ -58,7 +62,7 @@ jobs:
           fi
 
       - name: Attendre l'heure exacte
-        if: steps.go.outputs.envoyer == 'true' && github.event_name == 'schedule'
+        if: steps.go.outputs.envoyer == 'true' && (github.event_name == 'schedule' || inputs.mode == 'auto')
         run: |
           cible=$(TZ=Europe/Paris date -d "${{ steps.jour.outputs.date }} ${{ steps.jour.outputs.heure }}:00:00" +%s)
           maintenant=$(date +%s)
