@@ -30,7 +30,7 @@ window.CONFIG = {
    image  : (optionnel) une photo, ex. "images/jour-01.jpg"
    dessin : si pas de photo, un dessin à l'encre :
             chocolat | pralines | gateau | cookie | bonbon | tasse | crepe | bonhomme | popcorn
-            pas | chalet | masque | des | cloche | bougie | valise | ticket | lettre
+            pas | chalet | lumieres | masque | des | cloche | bougie | valise | ticket | lettre
             coeur | etoile | sapin | cadeau
    ============================================================ */
 window.CADEAUX = [
@@ -42,12 +42,12 @@ window.CADEAUX = [
     texte: "Quelques petits gâteaux pour adoucir ta journée. À savourer sans modération (ou presque)." },
   /* 4 */ { titre: "Un massage", dessin: "coeur",
     texte: "Bon pour un massage, quand tu veux et aussi longtemps que tu veux. Installe-toi, je m'occupe de tout." },
-  /* 5 */ { titre: "Des cookies faits maison", dessin: "cookie",
-    texte: "Ce bon t'offre une fournée de cookies préparés par ton chéri. Toi, tu n'as qu'à les goûter." },
-  /* 6 */ { titre: "Des petites sucreries", dessin: "bonbon",
+  /* 5 */ { titre: "Des petites sucreries", dessin: "bonbon",
     texte: "Un peu de sucre pour te donner le sourire. Attention, je risque de t'en voler une…" },
-  /* 7 */ { titre: "Le marché de Noël de Lyon", dessin: "chalet",
-    texte: "Ce bon t'offre une sortie au marché de Noël de Lyon : vin chaud, lumières et petits chalets, main dans la main." },
+  /* 6 */ { titre: "Les illuminations de Lyon", dessin: "lumieres",
+    texte: "Je t'emmène voir les illuminations de la Fête des Lumières à Lyon : bien emmitouflés, main dans la main, au milieu des lumières." },
+  /* 7 */ { titre: "Le marché de Noël de Bourgoin", dessin: "chalet",
+    texte: "Ce bon t'offre une sortie au marché de Noël de Bourgoin : vin chaud, petits chalets et lumières, main dans la main." },
   /* 8 */ { titre: "Un petit chocolat", dessin: "pralines",
     texte: "Parce qu'on n'en a jamais assez… Plus que 17 jours avant Noël !" },
   /* 9 */ { titre: "Une soirée masque", dessin: "masque",

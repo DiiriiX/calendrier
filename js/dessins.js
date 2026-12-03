@@ -251,6 +251,22 @@ window.DESSINS = (() => {
       <path d="M112 82C108 68 116 56 132 50C134 66 126 78 112 82Z" fill="${V}"/><path d="M114 80Q122 66 130 54" stroke-width="2"/>
       ${petitCoeur(166, 34, 8)}${eclat(28, 40, 7)}`),
 
+    /* illuminations de Lyon : Fourvière éclairée et lumignons */
+    lumieres: g(`
+      <path d="M100 96L52 18M100 96L100 8M100 96L148 18" stroke="rgba(232,184,90,.8)" stroke-width="2" stroke-dasharray="3 5"/>
+      <path d="M100 96L70 14L84 12Z M100 96L128 12L114 10Z" fill="rgba(232,184,90,.25)" stroke="none"/>
+      <path d="M8 124Q52 98 100 100Q150 102 192 120V140H8Z" fill="${V}"/>
+      <path d="M78 66H122V100H78Z" fill="${O}"/>
+      <path d="M78 66L100 54L122 66" fill="${O}"/>
+      <path d="M68 100V52H70V48H73V52H75V48H78V52H80V100Z" fill="${O}" stroke-width="2.2"/>
+      <path d="M120 100V52H122V48H125V52H127V48H130V52H132V100Z" fill="${O}" stroke-width="2.2"/>
+      <path d="M92 100V86Q100 78 108 86V100" stroke-width="2"/>
+      <path d="M86 74V80M114 74V80M100 64V70" stroke-width="2"/>
+      ${[[34, 122], [56, 128], [144, 128], [166, 122]].map(([x, y]) =>
+        `<path d="M${x - 6} ${y}H${x + 6}L${x + 4} ${y + 12}H${x - 4}Z" fill="rgba(255,255,255,.6)" stroke-width="2"/>
+        <path d="M${x} ${y - 1}C${x - 4} ${y - 5} ${x - 1} ${y - 10} ${x} ${y - 13}C${x + 1} ${y - 10} ${x + 4} ${y - 5} ${x} ${y - 1}Z" fill="${O}" stroke-width="1.5"/>`).join('')}
+      ${eclat(28, 30, 7)}${eclat(172, 34, 8)}${eclat(150, 62, 5)}`),
+
     /* valise de voyage */
     valise: g(`
       <path d="M86 48V38Q86 32 92 32H108Q114 32 114 38V48" stroke-width="4"/>
