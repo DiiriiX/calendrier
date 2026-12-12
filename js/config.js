@@ -57,7 +57,7 @@ window.CADEAUX = [
   /* 11 */ { titre: "Une soirée jeux de société", dessin: "des",
     texte: "Ce soir, on sort les jeux de société. Prépare-toi à perdre… ou à me laisser gagner." },
   /* 12 */ { titre: "Soirée Miss France", dessin: "couronne",
-    texte: "Ce soir, soirée Miss France ! Plaid, petits grignotages et pronostics : on vote chacun pour notre préférée." },
+    texte: "Ce soir, soirée Miss France ! Plaid et pronostics : on vote chacun pour notre préférée." },
   /* 13 */ { titre: "Une petite balade", dessin: "sapin",
     texte: "Une petite balade avec ton chéri, pour prendre l'air et profiter l'un de l'autre." },
   /* 14 */ { titre: "Un petit chocolat", dessin: "chocolat",
