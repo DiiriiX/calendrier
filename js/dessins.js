@@ -267,6 +267,19 @@ window.DESSINS = (() => {
         <path d="M${x} ${y - 1}C${x - 4} ${y - 5} ${x - 1} ${y - 10} ${x} ${y - 13}C${x + 1} ${y - 10} ${x + 4} ${y - 5} ${x} ${y - 1}Z" fill="${O}" stroke-width="1.5"/>`).join('')}
       ${eclat(28, 30, 7)}${eclat(172, 34, 8)}${eclat(150, 62, 5)}`),
 
+    /* couronne de Miss */
+    couronne: g(`
+      <path d="M44 98L52 66L66 88L80 52L92 84L100 30L108 84L120 52L134 88L148 66L156 98Q100 82 44 98Z" fill="${O}"/>
+      <path d="M40 98Q100 82 160 98L156 108Q100 92 44 108Z" fill="${O}"/>
+      <circle cx="52" cy="66" r="5" fill="${R}" stroke-width="2"/><circle cx="148" cy="66" r="5" fill="${R}" stroke-width="2"/>
+      <circle cx="80" cy="52" r="6" fill="${P}" stroke-width="2"/><circle cx="120" cy="52" r="6" fill="${P}" stroke-width="2"/>
+      <path d="M100 22C95 28 94 34 100 40C106 34 105 28 100 22Z" fill="${R}" stroke-width="2"/>
+      <circle cx="100" cy="70" r="7" fill="${P}" stroke-width="2"/>
+      ${[60, 76, 124, 140].map((x) => `<circle cx="${x}" cy="${f(x < 100 ? 99 - (x - 44) * .16 : 99 - (156 - x) * .16)}" r="2.6" fill="#fff" stroke-width="1.2"/>`).join('')}
+      <path d="M30 116H170L162 126L170 136H30L38 126Z" fill="${P}" stroke-width="2.2"/>
+      <text x="100" y="131" text-anchor="middle" fill="#6b3b1f" stroke="none" style="font:700 16px 'Dancing Script',cursive">Miss France</text>
+      ${eclat(26, 40, 8)}${eclat(176, 36, 9)}${eclat(170, 84, 5)}${eclat(30, 82, 5)}`),
+
     /* valise de voyage */
     valise: g(`
       <path d="M86 48V38Q86 32 92 32H108Q114 32 114 38V48" stroke-width="4"/>

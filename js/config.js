@@ -30,7 +30,7 @@ window.CONFIG = {
    image  : (optionnel) une photo, ex. "images/jour-01.jpg"
    dessin : si pas de photo, un dessin à l'encre :
             chocolat | pralines | gateau | cookie | bonbon | tasse | crepe | bonhomme | popcorn
-            pas | chalet | lumieres | masque | des | cloche | bougie | valise | ticket | lettre
+            pas | chalet | lumieres | couronne | masque | des | cloche | bougie | valise | ticket | lettre
             coeur | etoile | sapin | cadeau
    ============================================================ */
 window.CADEAUX = [
@@ -56,14 +56,14 @@ window.CADEAUX = [
     texte: "Aujourd'hui, c'est toi qui décides ! Choisis une activité, je te suis sans discuter." },
   /* 11 */ { titre: "Une soirée jeux de société", dessin: "des",
     texte: "Ce soir, on sort les jeux de société. Prépare-toi à perdre… ou à me laisser gagner." },
-  /* 12 */ { titre: "Une séance de cinéma", dessin: "ticket",
-    texte: "Bon pour une sortie au cinéma, le film de ton choix. Popcorn compris, évidemment !" },
+  /* 12 */ { titre: "Soirée Miss France", dessin: "couronne",
+    texte: "Ce soir, soirée Miss France ! Plaid, petits grignotages et pronostics : on vote chacun pour notre préférée." },
   /* 13 */ { titre: "Une petite balade", dessin: "sapin",
     texte: "Une petite balade avec ton chéri, pour prendre l'air et profiter l'un de l'autre." },
   /* 14 */ { titre: "Un petit chocolat", dessin: "chocolat",
     texte: "Encore un petit chocolat ! Plus que 11 jours avant Noël." },
-  /* 15 */ { titre: "Un repas mystère", dessin: "cloche",
-    texte: "Ce midi, un repas mystère t'attend. Je ne t'en dis pas plus : laisse-toi surprendre !" },
+  /* 15 */ { titre: "Un massage", dessin: "coeur",
+    texte: "Bon pour un nouveau massage, quand tu veux. Ferme les yeux et laisse-toi chouchouter…" },
   /* 16 */ { titre: "Film de Noël sous le plaid", dessin: "popcorn",
     texte: "Ce soir : plaid, popcorn et film de Noël, blottis l'un contre l'autre." },
   /* 17 */ { titre: "Soirée crêpes", dessin: "crepe",
