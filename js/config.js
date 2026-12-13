@@ -28,6 +28,7 @@ window.CONFIG = {
    titre  : le nom du cadeau
    texte  : le petit mot écrit sur le parchemin
    image  : (optionnel) une photo, ex. "images/jour-01.jpg"
+   maj    : (optionnel) augmenter ce nombre referme la case si elle a déjà été ouverte
    dessin : si pas de photo, un dessin à l'encre :
             chocolat | pralines | gateau | cookie | bonbon | tasse | crepe | bonhomme | popcorn
             pas | chalet | lumieres | couronne | masque | des | cloche | bougie | valise | ticket | lettre
@@ -58,8 +59,8 @@ window.CADEAUX = [
     texte: "Ce soir, on sort les jeux de société. Prépare-toi à perdre… ou à me laisser gagner." },
   /* 12 */ { titre: "Soirée Miss France", dessin: "couronne",
     texte: "Ce soir, soirée Miss France ! Plaid et pronostics : on vote chacun pour notre préférée." },
-  /* 13 */ { titre: "Cookies et caramel maison", dessin: "cookie",
-    texte: "Des cookies faits maison et un caramel au beurre salé maison, préparés avec amour par ton chéri. À tremper sans modération !" },
+  /* 13 */ { titre: "Cookies, caramel et cinéma", dessin: "cookie", maj: 1,
+    texte: "Des cookies faits maison et un caramel au beurre salé maison, préparés avec amour par ton chéri… et ce soir, sortie au cinéma ! Le film de ton choix, popcorn compris." },
   /* 14 */ { titre: "Un petit chocolat", dessin: "chocolat",
     texte: "Encore un petit chocolat ! Plus que 11 jours avant Noël." },
   /* 15 */ { titre: "Un massage", dessin: "coeur",

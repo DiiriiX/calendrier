@@ -8,7 +8,13 @@
   const ecrire = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
   const ouvertes = new Set(lire('avent-ouvertes', []));
   const lues = new Set(lire('avent-lues', []));
-  const sauver = () => { ecrire('avent-ouvertes', [...ouvertes]); ecrire('avent-lues', [...lues]); };
+  const versions = lire('avent-versions', {});
+  const sauver = () => { ecrire('avent-ouvertes', [...ouvertes]); ecrire('avent-lues', [...lues]); ecrire('avent-versions', versions); };
+  // une case modifiée après son ouverture (champ « maj » du cadeau) se referme pour être rouverte
+  window.CADEAUX.forEach((g, i) => {
+    const j = i + 1;
+    if (ouvertes.has(j) && (g.maj || 0) > (versions[j] || 0)) { ouvertes.delete(j); lues.delete(j); }
+  });
 
   /* ---------- temps (réel ou simulé en mode test) ---------- */
   const lireSim = () => { try { return JSON.parse(sessionStorage.getItem('avent-sim')); } catch { return null; } };
@@ -89,7 +95,7 @@
   });
 
   function ouvrirPorte(cell, j) {
-    ouvertes.add(j); sauver();
+    ouvertes.add(j); versions[j] = (G[j - 1] && G[j - 1].maj) || 0; sauver();
     cell.classList.add('anim');
     majCases(true); maj();
     setTimeout(() => {
@@ -380,7 +386,7 @@
         ecrireSim(sim); marquer(); phase = null; etat.clear(); maj(true); afficherHeure();
         panel.hidden = true; pill.setAttribute('aria-expanded', 'false');
       } else if (b.dataset.act === 'reset') {
-        ouvertes.clear(); lues.clear(); sauver(); phase = null; maj(true); toast('Toutes les cases sont refermées');
+        ouvertes.clear(); lues.clear(); for (const k in versions) delete versions[k]; sauver(); phase = null; maj(true); toast('Toutes les cases sont refermées');
       } else if (b.dataset.act === 'notif') {
         notifier(true);
       } else if (b.dataset.act === 'carte') {
