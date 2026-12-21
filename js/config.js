@@ -77,12 +77,12 @@ window.CADEAUX = [
     texte: "Un bon chocolat chaud bien crémeux, pour te réchauffer les mains et le cœur." },
   /* 21 */ { titre: "Des petites sucreries", dessin: "bonbon",
     texte: "Encore un peu de douceur, parce que tu le mérites." },
-  /* 22 */ { titre: "Des petits mots doux", dessin: "lettre",
-    texte: "Des petits mots doux rien que pour toi, à lire et relire quand je ne suis pas là." },
+  /* 22 */ { titre: "Un gros chocolat", dessin: "chocolat",
+    texte: "Un gros chocolat rien que pour toi, pour patienter… Plus que 3 jours avant Noël !" },
   /* 23 */ { titre: "Un moment bien-être", dessin: "bougie",
     texte: "Bon pour un moment bien-être rien que pour toi : détente, douceur et chouchoutage garantis." },
-  /* 24 */ { titre: "Un gros chocolat", dessin: "chocolat",
-    texte: "C'est la veille de Noël ! Un gros chocolat pour patienter… Demain, c'est le grand jour." },
+  /* 24 */ { titre: "Des petits mots doux", dessin: "lettre",
+    texte: "C'est la veille de Noël ! Des petits mots doux rien que pour toi, à lire et relire quand je ne suis pas là. Demain, c'est le grand jour…" },
   /* 25 */ { titre: "Un voyage en amoureux", dessin: "valise",
     texte: "Joyeux Noël mon amour ! Prépare ta valise : je t'emmène en voyage en amoureux, quelque part en France. La destination ? Surprise… Je t'aime." }
 ];
