@@ -4,7 +4,7 @@
 window.CONFIG = {
   annee: 2026,
   heureOuverture: 10,            // chaque case s'ouvre à cette heure (heure du téléphone)
-  heuresSpeciales: { 25: 20 },   // exceptions : la case du 25 s'ouvre à 20h
+  heuresSpeciales: { 25: 18 },   // exceptions : la case du 25 s'ouvre à 18h
   prenom: "Mélissa",             // brodé sur la chaussette
   pourQui: "pour Mélissa",       // sous-titre sous « Calendrier de l'Avent »
   signature: "Ton chéri",        // signature en bas du parchemin ("" pour aucune)
